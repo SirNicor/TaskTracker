@@ -21,7 +21,7 @@ def create_database(config: Config) -> PostgresqlDatabase:
         password=config.postgres_password,
         host=config.postgres_host,
         port=config.postgres_port,
-        connect_params={"connect_timeout": 5},
+        connect_timeout=5,
     )
 
 
