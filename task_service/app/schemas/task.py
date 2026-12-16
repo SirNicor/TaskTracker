@@ -1,4 +1,4 @@
-"""Pydantic-схемы для задач."""
+
 from __future__ import annotations
 
 from datetime import datetime
@@ -9,7 +9,6 @@ from pydantic import BaseModel, Field
 
 
 class TaskStatus(str, Enum):
-    """Допустимые статусы задачи."""
 
     TODO = "todo"
     IN_PROGRESS = "in_progress"
@@ -17,7 +16,6 @@ class TaskStatus(str, Enum):
 
 
 class TaskCreate(BaseModel):
-    """Схема для создания задачи."""
 
     title: str = Field(..., min_length=1, max_length=200, description="Название задачи")
     description: Optional[str] = Field(None, description="Описание задачи")
@@ -25,7 +23,6 @@ class TaskCreate(BaseModel):
 
 
 class TaskUpdate(BaseModel):
-    """Схема для частичного обновления задачи."""
 
     title: Optional[str] = Field(None, min_length=1, max_length=200)
     description: Optional[str] = None
@@ -33,7 +30,6 @@ class TaskUpdate(BaseModel):
 
 
 class TaskResponse(BaseModel):
-    """Схема ответа с задачей."""
 
     id: int
     title: str
@@ -46,7 +42,6 @@ class TaskResponse(BaseModel):
 
 
 class TaskListResponse(BaseModel):
-    """Схема списка задач."""
 
     tasks: list[TaskResponse]
     total: int

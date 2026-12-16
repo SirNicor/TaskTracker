@@ -1,15 +1,9 @@
-/**
- * Мини-планировщик задач — фронтенд
- * Чистый JavaScript, без фреймворков.
- */
 
 const API_BASE = "/api/tasks";
 
-// Состояние приложения
 let currentSearch = "";
 let currentStatus = "";
 
-// === Инициализация ===
 
 document.addEventListener("DOMContentLoaded", () => {
     loadTasks();
@@ -17,7 +11,6 @@ document.addEventListener("DOMContentLoaded", () => {
     setupFilters();
 });
 
-// === Загрузка задач ===
 
 async function loadTasks() {
     const params = new URLSearchParams();
@@ -39,7 +32,6 @@ async function loadTasks() {
     }
 }
 
-// === Рендер списка задач ===
 
 function renderTasks(tasks) {
     const container = document.getElementById("task-list");
@@ -78,7 +70,6 @@ function renderTaskItem(task) {
     `;
 }
 
-// === Создание задачи ===
 
 function setupForm() {
     const form = document.getElementById("task-form");
@@ -115,7 +106,6 @@ function setupForm() {
     });
 }
 
-// === Фильтры ===
 
 function setupFilters() {
     const searchInput = document.getElementById("search-input");
@@ -136,7 +126,6 @@ function setupFilters() {
     });
 }
 
-// === Смена статуса ===
 
 async function nextStatus(taskId, currentStatus) {
     const statusFlow = {
@@ -162,8 +151,6 @@ async function nextStatus(taskId, currentStatus) {
     }
 }
 
-// === Удаление задачи ===
-
 async function deleteTask(taskId) {
     if (!confirm("Удалить задачу?")) return;
 
@@ -179,8 +166,6 @@ async function deleteTask(taskId) {
         console.error("Ошибка удаления задачи:", error);
     }
 }
-
-// === Утилиты ===
 
 function escapeHtml(text) {
     const div = document.createElement("div");

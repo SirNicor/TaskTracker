@@ -1,4 +1,4 @@
-/* Мини-планировщик задач — стили */
+
 
 * {
     margin: 0;
@@ -80,7 +80,6 @@ h1 {
     flex: 1;
 }
 
-/* Список задач */
 .task-list {
     display: flex;
     flex-direction: column;
@@ -131,7 +130,6 @@ h1 {
     margin-top: 4px;
 }
 
-/* Статус-бейдж */
 .status-badge {
     padding: 4px 10px;
     border-radius: 12px;

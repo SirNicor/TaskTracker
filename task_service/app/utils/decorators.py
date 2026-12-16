@@ -1,4 +1,3 @@
-"""Пользовательские декораторы и утилиты."""
 from __future__ import annotations
 
 import functools
@@ -10,11 +9,6 @@ logger = logging.getLogger(__name__)
 
 
 def log_call(func: Callable) -> Callable:
-    """Декоратор: логирует вызов функции.
-
-    Демонстрирует использование functools.wraps для сохранения
-    метаданных оборачиваемой функции.
-    """
 
     @functools.wraps(func)
     def wrapper(*args: Any, **kwargs: Any) -> Any:
@@ -27,10 +21,6 @@ def log_call(func: Callable) -> Callable:
 
 
 def timer(func: Callable) -> Callable:
-    """Декоратор: замеряет время выполнения функции.
-
-    Показывает, как декораторы работают с functools.wraps.
-    """
 
     @functools.wraps(func)
     def wrapper(*args: Any, **kwargs: Any) -> Any:

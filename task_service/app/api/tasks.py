@@ -1,4 +1,4 @@
-"""REST API — роутер задач."""
+
 from __future__ import annotations
 
 import logging
@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 
 from app.api.dependencies import get_task_service
 from app.schemas.task import TaskCreate, TaskListResponse, TaskResponse, TaskUpdate
-from app.services.task_service import TaskNotFoundError, TaskService
+from task_tracker.task_service import TaskNotFoundError, TaskService
 
 logger = logging.getLogger(__name__)
 
@@ -21,7 +21,6 @@ def list_tasks(
     search: Optional[str] = Query(None, description="Поиск по названию/описанию"),
     service: TaskService = Depends(get_task_service),
 ) -> TaskListResponse:
-    """Получить список задач с фильтрацией."""
     tasks = service.list_tasks(status=status, search=search)
     return TaskListResponse(tasks=tasks, total=len(tasks))
 
@@ -31,7 +30,6 @@ def create_task(
     data: TaskCreate,
     service: TaskService = Depends(get_task_service),
 ) -> TaskResponse:
-    """Создать новую задачу."""
     return service.create_task(data)
 
 
@@ -40,7 +38,6 @@ def get_task(
     task_id: int,
     service: TaskService = Depends(get_task_service),
 ) -> TaskResponse:
-    """Получить задачу по ID."""
     try:
         return service.get_task(task_id)
     except TaskNotFoundError:
@@ -53,7 +50,6 @@ def update_task(
     data: TaskUpdate,
     service: TaskService = Depends(get_task_service),
 ) -> TaskResponse:
-    """Частично обновить задачу."""
     try:
         return service.update_task(task_id, data)
     except TaskNotFoundError:
@@ -64,8 +60,7 @@ def update_task(
 def delete_task(
     task_id: int,
     service: TaskService = Depends(get_task_service),
-) -> None:
-    """Удалить задачу."""
+):
     try:
         service.delete_task(task_id)
     except TaskNotFoundError:

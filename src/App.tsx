@@ -9,7 +9,7 @@ export default function App() {
           Учебный Python-проект: FastAPI + Peewee + PostgreSQL
         </p>
 
-        {/* Форма добавления */}
+        {}
         <div className="bg-white rounded-lg shadow p-4 mb-4">
           <div className="flex flex-wrap gap-2">
             <input
@@ -33,7 +33,7 @@ export default function App() {
           </div>
         </div>
 
-        {/* Фильтры */}
+        {}
         <div className="flex gap-2 mb-4">
           <input
             type="text"
@@ -48,7 +48,7 @@ export default function App() {
           </select>
         </div>
 
-        {/* Список задач — демо */}
+        {}
         <div className="space-y-3">
           <DemoTask
             id={1}
@@ -73,7 +73,7 @@ export default function App() {
           />
         </div>
 
-        {/* Информация о проекте */}
+        {}
         <div className="mt-8 bg-white rounded-lg shadow p-5">
           <h2 className="text-lg font-semibold text-gray-800 mb-3">
             📁 Структура проекта

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskTracker</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📋 TaskTracker</h1>
+
+    <section id="auth-view" class="hidden">
+      <p id="auth-error" class="error hidden"></p>
+      <div class="auth-grid">
+        <form id="login-form" class="card">
+          <h2>Вход</h2>
+          <label for="login-username">Имя пользователя</label>
+          <input id="login-username" type="text" required minlength="3" maxlength="32" autocomplete="username">
+          <label for="login-password">Пароль</label>
+          <input id="login-password" type="password" required minlength="8" maxlength="128" autocomplete="current-password">
+          <button type="submit">Войти</button>
+        </form>
+        <form id="register-form" class="card">
+          <h2>Регистрация</h2>
+          <label for="reg-username">Имя пользователя</label>
+          <input id="reg-username" type="text" required minlength="3" maxlength="32" autocomplete="username">
+          <label for="reg-password">Пароль</label>
+          <input id="reg-password" type="password" required minlength="8" maxlength="128" autocomplete="new-password">
+          <button type="submit">Зарегистрироваться</button>
+        </form>
+      </div>
+      <p class="hint">Имя: 3–32 символа (латиница, цифры, _). Пароль: 8–128 символов.</p>
+    </section>
+
+    <section id="app-view" class="hidden">
+      <div class="topbar">
+        <span>Вы вошли как <strong id="current-username"></strong></span>
+        <button id="logout-btn" type="button">Выйти</button>
+      </div>
+      <p id="app-error" class="error hidden"></p>
+
+      <form id="task-form" class="card task-form">
+        <input id="task-title" type="text" placeholder="Название задачи" required maxlength="200">
+        <input id="task-description" type="text" placeholder="Описание (необязательно)" maxlength="5000">
+        <select id="task-status">
+          <option value="todo">К выполнению</option>
+          <option value="in_progress">В работе</option>
+          <option value="done">Выполнено</option>
+        </select>
+        <button type="submit">Добавить</button>
+      </form>
+
+      <div class="filters">
+        <input id="search-input" type="text" placeholder="Поиск...">
+        <select id="filter-status">
+          <option value="">Все статусы</option>
+          <option value="todo">К выполнению</option>
+          <option value="in_progress">В работе</option>
+          <option value="done">Выполнено</option>
+        </select>
+      </div>
+
+      <div id="task-list"></div>
+
+      <div class="pagination">
+        <button id="prev-page" type="button">← Назад</button>
+        <span id="list-info"></span>
+        <button id="next-page" type="button">Вперёд →</button>
+      </div>
+    </section>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

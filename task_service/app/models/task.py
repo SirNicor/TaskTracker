@@ -12,10 +12,6 @@ from peewee import (
 
 
 class TaskModel(Model):
-    """Модель задачи в базе данных.
-
-    Соответствует таблице tasks, созданной через init.sql.
-    """
 
     title = CharField(max_length=200, null=False)
     description = TextField(null=True)

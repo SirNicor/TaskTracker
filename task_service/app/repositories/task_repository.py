@@ -1,4 +1,3 @@
-"""Реализация репозитория задач через Peewee."""
 from __future__ import annotations
 
 import logging
@@ -16,18 +15,11 @@ logger = logging.getLogger(__name__)
 
 
 class PeeweeTaskRepository(TaskRepository):
-    """Репозиторий задач на основе Peewee ORM.
-
-    Принцип Open/Closed (O из SOLID):
-    можно добавить новую реализацию (например, для другой БД),
-    не меняя сервис.
-    """
 
     def __init__(self, db: PostgresqlDatabase) -> None:
         self._db = db
 
     def create(self, data: TaskCreate) -> TaskResponse:
-        """Создаёт задачу в базе данных."""
         with db_transaction(self._db):
             task = TaskModel.create(
                 title=data.title,
@@ -38,7 +30,6 @@ class PeeweeTaskRepository(TaskRepository):
         return self._to_response(task)
 
     def get_by_id(self, task_id: int) -> Optional[TaskResponse]:
-        """Получает задачу по идентификатору."""
         try:
             task = TaskModel.get_by_id(task_id)
             return self._to_response(task)
@@ -50,7 +41,6 @@ class PeeweeTaskRepository(TaskRepository):
         status: Optional[str] = None,
         search: Optional[str] = None,
     ) -> list[TaskResponse]:
-        """Возвращает список задач с опциональной фильтрацией."""
         query = TaskModel.select()
 
         if status:
@@ -65,7 +55,6 @@ class PeeweeTaskRepository(TaskRepository):
         return [self._to_response(t) for t in query]
 
     def update(self, task_id: int, data: TaskUpdate) -> Optional[TaskResponse]:
-        """Обновляет задачу частично."""
         with db_transaction(self._db):
             try:
                 task = TaskModel.get_by_id(task_id)
@@ -84,7 +73,6 @@ class PeeweeTaskRepository(TaskRepository):
         return self.get_by_id(task_id)
 
     def delete(self, task_id: int) -> bool:
-        """Удаляет задачу по ID."""
         with db_transaction(self._db):
             deleted = TaskModel.delete().where(TaskModel.id == task_id).execute()
         if deleted:
@@ -93,7 +81,6 @@ class PeeweeTaskRepository(TaskRepository):
 
     @staticmethod
     def _to_response(task: TaskModel) -> TaskResponse:
-        """Преобразует Peewee-модель в Pydantic-схему ответа."""
         return TaskResponse(
             id=task.id,
             title=task.title,

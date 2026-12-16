@@ -13,7 +13,6 @@ logger = logging.getLogger(__name__)
 
 
 def create_database(config: Config) -> PostgresqlDatabase:
-    """Создаёт и настраивает объект базы данных."""
     db = PostgresqlDatabase(
         config.postgres_db,
         user=config.postgres_user,
@@ -26,15 +25,6 @@ def create_database(config: Config) -> PostgresqlDatabase:
 
 @contextmanager
 def db_transaction(db: PostgresqlDatabase) -> Generator[None, None, None]:
-    """Контекстный менеджер для управления транзакцией.
-
-    Пример использования:
-        with db_transaction(db):
-            TaskModel.create(title="Новая задача")
-
-    Гарантирует, что транзакция будет либо закоммичена,
-    либо откатана при возникновении ошибки.
-    """
     db.connect(reuse_if_open=True)
     try:
         with db.atomic():
